@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ánh ơi, cậu có yêu tớ không?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffd1dc, #ffe6f2, #fff0f5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #7b1e57;
+    }
+
+    .heart-bg span {
+      position: absolute;
+      bottom: -30px;
+      font-size: 22px;
+      animation: floatUp 7s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      15% { opacity: 0.9; }
+      100% { transform: translateY(-110vh) scale(1.7) rotate(360deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 10;
+      width: min(92vw, 480px);
+      padding: 34px 26px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.75);
+      box-shadow: 0 18px 50px rgba(255, 105, 180, 0.28);
+      backdrop-filter: blur(8px);
+      text-align: center;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 14px;
+      color: #ff4f9a;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #ff9ac7;
+      border-radius: 16px;
+      outline: none;
+      font-size: 1rem;
+      text-align: center;
+      margin-bottom: 16px;
+      background: #fff7fb;
+      color: #7b1e57;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 13px 24px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s ease;
+      font-weight: 700;
+    }
+
+    .primary {
+      background: #ff5fa2;
+      color: white;
+      box-shadow: 0 8px 18px rgba(255, 95, 162, 0.35);
+    }
+
+    .primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      background: #ff3f91;
+    }
+
+    .question-box {
+      min-height: 250px;
+      position: relative;
+    }
+
+    .btn-row {
+      margin-top: 28px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      position: relative;
+      min-height: 80px;
+    }
+
+    .yes {
+      background: #ff4f9a;
+      color: white;
+      min-width: 105px;
+    }
+
+    .no {
+      background: #ffffff;
+      color: #ff4f9a;
+      border: 2px solid #ff9ac7;
+      min-width: 105px;
+      position: relative;
+    }
+
+    .yes:hover {
+      transform: scale(1.08);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .cute-badge {
+      width: fit-content;
+      margin: 6px auto 18px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #fff8fc, #ffe3f0);
+      border: 2px solid #ffc2dc;
+      box-shadow: 0 10px 25px rgba(255, 95, 162, 0.18);
+      font-size: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      animation: bob 1.8s ease-in-out infinite;
+    }
+
+    .cute-badge small {
+      font-size: 1rem;
+    }
+
+    .final-heart {
+      font-size: 72px;
+      animation: beat 0.85s infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .tiny {
+      font-size: 0.92rem;
+      color: #a34a78;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="heart-bg" id="heartBg"></div>
+
+  <main class="card">
+    <section id="question" class="question-box">
+      <div class="cute-badge" aria-label="Biểu tượng đáng yêu">૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა <small>💗✨</small></div>
+      <h1 id="questionText">Ánh có yêu tớ không? 💞</h1>
+      <p>Phải trả lời thật lòng đó nhaaaa.</p>
+      <div class="btn-row" id="btnArea">
+        <button class="yes" onclick="sayYes()">Có 💖</button>
+        <button class="no" id="noBtn" onmouseover="runAway()" onclick="runAway()">Không 😝</button>
+      </div>
+    </section>
+
+    <section id="result" class="hidden">
+      <div class="final-heart">💘</div>
+      <h1>Biết ngay màaaa!</h1>
+      <p id="resultText">Mình cũng yêu bạn rất nhiều 💗</p>
+      <button class="primary" onclick="location.reload()">Xem lại từ đầu</button>
+    </section>
+  </main>
+
+  <script>
+    const question = document.getElementById('question');
+    const result = document.getElementById('result');
+    const questionText = document.getElementById('questionText');
+    const resultText = document.getElementById('resultText');
+    const noBtn = document.getElementById('noBtn');
+    const heartBg = document.getElementById('heartBg');
+
+    let crushName = 'Ánh';
+    let noClickCount = 0;
+
+
+    function runAway() {
+      noClickCount++;
+      const messages = [
+        'Ơ kìa đừng bấm Không 🥺',
+        'Nghĩ lại đi màaa 😭',
+        'Không được từ chối đâu nha 😤',
+        'Bấm Có đi, tớ đợi nè 💗',
+        'Cậu đang ngại đúng không? 😚'
+      ];
+
+      noBtn.textContent = messages[noClickCount % messages.length];
+      noBtn.style.position = 'fixed';
+
+      const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+      const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+      const x = Math.max(10, Math.random() * maxX);
+      const y = Math.max(10, Math.random() * maxY);
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+
+    function sayYes() {
+      question.classList.add('hidden');
+      result.classList.remove('hidden');
+      resultText.textContent = `Mình cũng yêu bạn rất nhiều 💗`;
+      makeManyHearts();
+    }
+
+    function createHeart() {
+      const heart = document.createElement('span');
+      const hearts = ['💗', '💖', '💘', '💕', '💓', '🌸'];
+      heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.animationDuration = `${4 + Math.random() * 5}s`;
+      heart.style.fontSize = `${18 + Math.random() * 24}px`;
+      heartBg.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 9000);
+    }
+
+    function makeManyHearts() {
+      for (let i = 0; i < 25; i++) {
+        setTimeout(createHeart, i * 90);
+      }
+    }
+
+    setInterval(createHeart, 550);
+
+  </script>
+</body>
+</html>
